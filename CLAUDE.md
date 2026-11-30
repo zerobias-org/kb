@@ -61,11 +61,14 @@ date: 2025-11-11
 categories:
   - Security
   - Authentication
-tags:
+keywords:            # free-text search words
   - mfa
   - 2fa
   - security
   - best-practices
+tags:                # optional: existing catalog tags only (see Tags below)
+  - type: product-segment
+    name: cybersecurity
 weight: 10
 draft: false
 ---
@@ -102,6 +105,22 @@ Common KB article categories:
 - API Documentation
 - Troubleshooting
 - Best Practices
+
+### Tags
+
+`tags:` tags the article in the platform catalog with tags that already exist. It is not a keyword list: free-text
+search words such as `mfa` or `2fa` go in `keywords`.
+
+- Each entry names one existing tag by its type and name, as `{ type: product-segment, name: cybersecurity }` or
+  `product-segment.cybersecurity`, or by its id. Any tag of any type works.
+- A tag that doesn't exist, or a plain word, fails the article's load. Content never creates tags; a `tag` package
+  does, so a new tag is published there first.
+- The listed tags replace the ones the article's package set before, so removing an entry untags the article; tags
+  users add in the app stay. Leaving `tags:` out leaves the article's tags as they are.
+
+This changed when the dataloader started handling `tags:` on every artifact (zerobias-com/platform#298). Before that it
+ignored `tags:` in KB frontmatter, which is why older guidance here used it for keywords. The full rules are under
+*Resource tags* in zerobias-com/platform's `dataloader/CLAUDE.md`.
 
 ## Integration with Platform
 
@@ -162,7 +181,7 @@ KB articles use Hugo for:
 2. **Code blocks:** Use fenced code blocks with language
 3. **Images:** Store in `images/` directory with descriptive names
 4. **Links:** Use relative links for internal docs
-5. **Frontmatter:** Always include title, description, categories, tags
+5. **Frontmatter:** Always include title, description, categories and keywords; add `tags` only for existing catalog tags (see [Tags](#tags))
 
 ## Future Development
 
@@ -177,6 +196,6 @@ Once AI-assisted development workflows are implemented, this CLAUDE.md will incl
 
 ---
 
-**Last Updated:** 2025-11-11
+**Last Updated:** 2026-11-30
 **Maintainers:** ZeroBias Community
 
